@@ -2,7 +2,7 @@ import { task } from 'hardhat/config';
 
 import * as weth9artifact from '../../externalArtifacts/WETH9.json';
 
-import { loadArtifacts, listArtifacts } from '../../helpers/logic/artifacts';
+import verificationKeys from './vkeysetter/artifacts.json';
 import type { Contract } from 'ethers';
 
 /**
@@ -125,7 +125,9 @@ task('deploy:test', 'Creates test environment deployment').setAction(async funct
 
   // Set artifacts
   console.log('\nSetting Artifacts');
-  await loadArtifacts(railgun, listArtifacts());
+  for (const { nullifiers, commitments, contractVKey } of verificationKeys) {
+    await (await railgun.setVerificationKey(nullifiers, commitments, contractVKey)).wait();
+  }
 
   // Give deployer address full permissions
   console.log(`\nGiving full governance permissions to ${(await ethers.getSigners())[0].address}`);
