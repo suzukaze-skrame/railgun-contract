@@ -2,7 +2,7 @@ import { task } from 'hardhat/config';
 
 import * as weth9artifact from '../../externalArtifacts/WETH9.json';
 
-import verificationKeys from './vkeysetter/artifacts.json';
+import verificationKeys from './vkeysetter/artifacts-wallet-v11.1.0.json';
 import type { Contract } from 'ethers';
 
 /**
@@ -123,7 +123,8 @@ task('deploy:test', 'Creates test environment deployment').setAction(async funct
     )
   ).wait();
 
-  // Set artifacts
+  // Wallet SDK 11.1.0 transaction keys from IPFS bundle
+  // QmUsmnK4PFc7zDp2cmC4wBZxYLjNyRgWfs5GNcJJ2uLcpU under circuits/.
   console.log('\nSetting Artifacts');
   for (const { nullifiers, commitments, contractVKey } of verificationKeys) {
     await (await railgun.setVerificationKey(nullifiers, commitments, contractVKey)).wait();
